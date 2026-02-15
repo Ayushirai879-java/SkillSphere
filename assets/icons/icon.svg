@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SkillSphere icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2a49"/>
+      <stop offset="100%" stop-color="#13223d"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#79e1ff"/>
+      <stop offset="100%" stop-color="#73b7ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <path d="M118 272c0-76 62-138 138-138h138v62H256c-42 0-76 34-76 76s34 76 76 76h138v62H256c-76 0-138-62-138-138z" fill="url(#fg)"/>
+</svg>

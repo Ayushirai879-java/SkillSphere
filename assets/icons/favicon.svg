@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SkillSphere">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7adfff" />
+      <stop offset="100%" stop-color="#7bb8ff" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0d2038" />
+  <path d="M16 34c0-9 7-16 16-16h16v8H32c-4.4 0-8 3.6-8 8s3.6 8 8 8h16v8H32c-9 0-16-7-16-16z" fill="url(#g)" />
+</svg>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SkillSphere | AI Career Navigator</title>
+    <meta name="description" content="SkillSphere helps you map your skills to target roles, identify gaps, and build a focused roadmap for career growth.">
+    <meta name="theme-color" content="#0f223a">
+    <meta property="og:title" content="SkillSphere | AI Career Navigator">
+    <meta property="og:description" content="Analyze your current skills, compare with market demand, and build a personalized learning roadmap.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skillsphere.example.com/">
+    <meta property="og:image" content="assets/icons/og-card.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SkillSphere | AI Career Navigator">
+    <meta name="twitter:description" content="Plan your next career move with skills intelligence and role-based analysis.">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/data.js"></script>
+    <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="node-bg" aria-hidden="true">
+        <canvas id="node-canvas"></canvas>
+    </div>
+    <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+    <section id="auth-view" class="view auth-view" aria-label="Authentication">
+        <div class="auth-shell">
+            <div class="brand-block">
+                <p class="eyebrow">AI Career Intelligence</p>
+                <h1 class="logo-text">SkillSphere</h1>
+                <p class="subtitle">Sign in to build your next skill roadmap.</p>
+            </div>
+            <div class="card auth-card">
+                <div class="auth-header">
+                    <h2 id="auth-title">Welcome Back</h2>
+                    <p id="auth-subtitle">Access your saved skills and analysis history.</p>
+                </div>
+
+                <form id="login-form" class="stack" novalidate>
+                    <label class="field">
+                        <span>Email</span>
+                        <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                    </label>
+                    <button class="btn btn-primary full" type="submit">Sign In</button>
+                </form>
+
+                <form id="signup-form" class="stack" hidden novalidate>
+                    <label class="field">
+                        <span>Full Name</span>
+                        <input id="signup-name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+                    </label>
+                    <label class="field">
+                        <span>Email</span>
+                        <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+                    </label>
+                    <button class="btn btn-primary full" type="submit">Create Account</button>
+                </form>
+
+                <button id="demo-login" class="btn btn-secondary full" type="button">Use Demo Account</button>
+                <p id="auth-error" class="form-error" aria-live="polite"></p>
+
+                <p class="auth-toggle-row">
+                    <span id="auth-toggle-text">Need an account?</span>
+                    <button id="auth-toggle-link" class="text-btn" type="button">Create one</button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="main-view" class="view main-view" hidden>
+        <header class="site-header">
+            <nav class="container nav-shell" aria-label="Main">
+                <a class="logo-text small" href="#hero">SkillSphere</a>
+                <div class="nav-links">
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#trending-skills">Trending Skills</a>
+                </div>
+                <div class="header-actions">
+                    <button id="install-app-btn" class="btn btn-secondary" type="button" hidden>Install App</button>
+                    <button id="logout-btn" class="btn btn-primary" type="button">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main">
+            <section id="hero" class="section hero">
+                <div class="container hero-grid">
+                    <div>
+                        <p class="eyebrow">Welcome, <span id="user-name">Learner</span></p>
+                        <h2 class="hero-title">
+                            Stop guessing.
+                            <span class="block">Start <span id="dynamic-text" class="gradient-text">skill building.</span></span>
+                        </h2>
+                        <p class="hero-copy">
+                            Add your current skills, choose your target role, and get a practical roadmap aligned with market demand.
+                        </p>
+                        <a href="#dashboard" class="btn btn-primary hero-cta">Analyze Your Career Path</a>
+                    </div>
+                    <aside class="card hero-stats" aria-label="Snapshot">
+                        <p class="stat-label">Current Focus</p>
+                        <p id="hero-role" class="stat-value">Not analyzed yet</p>
+                        <div class="stat-grid">
+                            <div>
+                                <p class="stat-label">Skills Added</p>
+                                <p id="hero-skill-count" class="stat-number">0</p>
+                            </div>
+                            <div>
+                                <p class="stat-label">Latest Match</p>
+                                <p id="hero-match-score" class="stat-number">0%</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+            <section id="dashboard" class="section panel">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Your Career Dashboard</h2>
+                        <p>Add your skills first, then run a role analysis.</p>
+                    </div>
+
+                    <div class="card skill-entry">
+                        <h3>Enter Your Skills</h3>
+                        <form id="add-skill-form" class="input-row">
+                            <input id="skill-input" type="text" placeholder="Examples: React, SQL, Figma, Agile" aria-label="Add a skill">
+                            <button class="btn btn-secondary" type="submit">Add Skill</button>
+                        </form>
+                        <div id="user-skills-container" class="pill-wrap" aria-live="polite"></div>
+                    </div>
+
+                    <div class="card analysis-form">
+                        <form id="analysis-form" class="input-row">
+                            <input id="role-input" type="text" placeholder="Target role, for example: Product Manager" aria-label="Target role">
+                            <button class="btn btn-primary" type="submit">
+                                <span id="analyze-button-text">Analyze</span>
+                                <span id="loading-spinner" class="spinner" hidden></span>
+                            </button>
+                        </form>
+                        <p id="analysis-error" class="form-error" aria-live="polite"></p>
+                    </div>
+
+                    <section id="analysis-results-container" class="analysis-results" aria-live="polite">
+                        <div class="result-top-grid">
+                            <article class="card metric-card">
+                                <p class="metric-label">Target Role</p>
+                                <p id="role-label" class="metric-value">-</p>
+                            </article>
+                            <article class="card metric-card">
+                                <p class="metric-label">Role Match</p>
+                                <p id="match-score" class="metric-value">0%</p>
+                            </article>
+                            <article class="card metric-card">
+                                <p class="metric-label">Skills Covered</p>
+                                <p id="skills-covered" class="metric-value">0</p>
+                            </article>
+                            <article class="card metric-card">
+                                <p class="metric-label">Skill Gaps</p>
+                                <p id="skills-gap-count" class="metric-value">0</p>
+                            </article>
+                        </div>
+
+                        <div class="result-main-grid">
+                            <article class="card">
+                                <h3>Skill Gap Analysis</h3>
+                                <div class="result-stack">
+                                    <div>
+                                        <h4>Required Market Skills</h4>
+                                        <div id="market-skills" class="pill-wrap"></div>
+                                    </div>
+                                    <div>
+                                        <h4>Skills You Already Cover</h4>
+                                        <div id="matched-skills" class="pill-wrap"></div>
+                                    </div>
+                                    <div>
+                                        <h4>Your Skill Gaps</h4>
+                                        <div id="gap-skills" class="pill-wrap"></div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card">
+                                <h3>Proficiency Overview</h3>
+                                <div class="chart-wrap">
+                                    <canvas id="skill-radar-chart" width="440" height="380" aria-label="Proficiency radar chart"></canvas>
+                                </div>
+                            </article>
+                        </div>
+
+                        <article class="card roadmap-card">
+                            <div class="roadmap-head">
+                                <h3>Your Personalized Roadmap</h3>
+                                <button id="export-roadmap" class="btn btn-secondary" type="button">Export Roadmap</button>
+                            </div>
+                            <div id="roadmap-container" class="roadmap-stack"></div>
+                        </article>
+                    </section>
+                </div>
+            </section>
+            <section id="how-it-works" class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>How It Works</h2>
+                        <p>Three steps from uncertainty to direction.</p>
+                    </div>
+                    <div class="card-grid">
+                        <article class="card reveal">
+                            <p class="card-kicker">Step 1</p>
+                            <h3>Add Your Skills</h3>
+                            <p>Build your current profile so the analysis reflects your real baseline.</p>
+                        </article>
+                        <article class="card reveal">
+                            <p class="card-kicker">Step 2</p>
+                            <h3>Analyze Target Role</h3>
+                            <p>Match your profile against role specific requirements and market trends.</p>
+                        </article>
+                        <article class="card reveal">
+                            <p class="card-kicker">Step 3</p>
+                            <h3>Execute Roadmap</h3>
+                            <p>Follow focused learning actions to close gaps and increase role readiness.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="trending-skills" class="section panel">
+                <div class="container">
+                    <div class="section-head">
+                        <h2>Trending Skills</h2>
+                        <p>Updated insights from current market demand.</p>
+                        <p class="muted">Last refreshed: <span id="trending-date"></span></p>
+                    </div>
+                    <div class="card trending-controls">
+                        <label class="field">
+                            <span>Filter skills</span>
+                            <input id="trend-search" type="search" placeholder="Search by skill or category">
+                        </label>
+                    </div>
+                    <div id="trending-container" class="trend-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2026 SkillSphere. All rights reserved.</p>
+                <p class="muted">Built for focused career growth in the AI era.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
